@@ -17,10 +17,10 @@ class Character:
     MAX_DAMAGE: int = 3
     # The defaults are a list in this order: [cur_health, cur_ac, damage]
     TYPE_DEFAULTS = {
-        CharacterTypes.CLERIC: [8, 7, 1],
-        CharacterTypes.WARRIOR: [9, 8, 2],
-        CharacterTypes.WIZARD: [7, 5, 3],
-        CharacterTypes.ROGUE: [8, 4, 3],
+        CharacterTypes.CLERIC: [6, 7, 1],
+        CharacterTypes.WARRIOR: [9, 6, 3],
+        CharacterTypes.WIZARD: [5, 5, 2],
+        CharacterTypes.ROGUE: [9, 4, 1],
         CharacterTypes.OPTEACHER: [MAX_HEALTH, MAX_AC, MAX_DAMAGE]
     }
 
@@ -31,14 +31,30 @@ class Character:
         self.cur_ac = self.TYPE_DEFAULTS[character_type][1]
         self.damage = self.TYPE_DEFAULTS[character_type][2]
 
-class Mob:
-    MAX_Health 
 
-    def __init__(self):
-        self.mob = mob_type
-        self.health = health
-        self.ac = ac
-        self.damage = damage
+class MobType(Enum):
+    OGRE = "Ogre"
+    TROLL = "Troll"
+    SKELETON = "Skeleton"
+    HUMAN = "Human"
+    GNOLL = "Gnoll"
+
+class Mob:
+     MAX_HEALTH: int = 5
+     MAX_AC: int = 6
+     MAX_DAMAGE: int = 5
+     MOBTYPE_DEFAULTS = {
+         MobType.OGRE: [5, 4, 4],
+         MobType.TROLL: [4, 5, 5],
+         MobType.SKELETON: [2, 6, 3],
+         MobType.HUMAN: [4, 4, 4],
+         MobType.GNOLL: [3, 5, 3]
+     }
+     def __init__(self, mob_type: MobType):
+        self.Mobtype = mob_type
+        self.cur_health = self.TYPE_DEFAULTS[character_type][0]
+        self.cur_ac = self.TYPE_DEFAULTS[character_type][1]
+        self.damage = self.TYPE_DEFAULTS[character_type][2]
 
 player_name = input("What is your name? ")
 print(f"Welcome to the game, {player_name}!")

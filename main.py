@@ -32,6 +32,8 @@ class Character:
         self.damage = self.TYPE_DEFAULTS[character_type][2]
 
 class Mob:
+    MAX_Health 
+
     def __init__(self):
         self.mob = mob_type
         self.health = health
@@ -51,13 +53,13 @@ while player_type not in [ctype.value for ctype in CharacterTypes]:
 print(f"{player_name}, you are now a {player_type}!")
 
 
-wizard_character = Character( name = player_name, character_type = CharacterTypes.WIZARD, cur_health = 8, cur_ac = 8, damage = 2)
-cleric_character = Character( name = player_name, character_type = CharacterTypes.CLERIC, cur_health = 9, cur_ac = 9, damage = 1)
+#wizard_character = Character( name = player_name, character_type = CharacterTypes.WIZARD, cur_health = 8, cur_ac = 8, damage = 2)
+#cleric_character = Character( name = player_name, character_type = CharacterTypes.CLERIC, cur_health = 9, cur_ac = 9, damage = 1)
 
 
 
 
 
-my_character = Character( name = player_name, character_type = CharacterTypes(player_type).name, cur_health = 8, cur_ac = 8, damage = 2)
+#my_character = Character( name = player_name, character_type = CharacterTypes(player_type).name, cur_health = 8, cur_ac = 8, damage = 2)
 #mob1 = Mob( "ogre", health = 6, ac = 6, damage = 3)
 
